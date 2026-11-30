@@ -388,6 +388,14 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
         </form>
         <div class="account-actions"><a href="index.php">Back to files</a></div>
       </section>
+      <section class="password-card">
+        <h2>PORTAL UPDATES</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Check for the latest FilePortal-IQ release and install updates.</p>
+        <div class="update-tools">
+          <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
+          <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
+        </div>
+      </section>
     <?php else: ?>
     <div class="section-head">
       <h2>AVAILABLE FILES/FOLDERS : <?= count($files) ?></h2>
@@ -395,10 +403,6 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
         <a class="section-action" href="stats.php">ACTIVITY</a>
         <a class="section-action" href="?settings=1">SETTINGS</a>
       </div>
-    </div>
-    <div class="update-tools">
-      <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
-      <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
     </div>
     <section class="file-list">
       <?php if (!$files): ?>
@@ -426,7 +430,6 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
     </section>
     <form method="post">
       <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
-      <div class="account-actions"><a href="?settings=1">Change password</a></div>
       <button class="logout" type="submit" name="logout" value="1">Sign out</button>
     </form>
     <?php endif; ?>
