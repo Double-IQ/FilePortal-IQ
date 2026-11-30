@@ -313,7 +313,7 @@ if (isAuthenticated() && is_dir(FILES_DIR)) {
 .online{font-size:11px;font-weight:800;letter-spacing:.08em;color:#6ee7b7;background:#123b35;padding:7px 10px;border-radius:30px}
 .hero{text-align:center;padding:42px 12px 28px}.hero-icon{width:70px;height:70px;margin:0 auto 18px;border-radius:22px;background:#19345b;display:grid;place-items:center;color:var(--blue2);font-size:32px}
 h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0}.server{margin-top:13px;color:var(--blue2);font-size:13px;font-weight:650}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 2px 13px}.section-head h2{font-size:13px;letter-spacing:.1em;margin:0}.count{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 2px 13px}.section-head h2{font-size:13px;letter-spacing:.1em;margin:0}.section-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.section-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #45617f;background:#1b2d43;color:#9bc8ff;text-decoration:none;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:850;letter-spacing:.05em}.section-action:hover{filter:brightness(1.15)}
 .file-list{display:grid;gap:12px}.file{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #263950;border-radius:17px;padding:16px;box-shadow:0 8px 25px #00000016}
 .file-top{display:flex;align-items:center;gap:13px}.file-icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:#243d5d;color:#9bc8ff;display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.04em}
 .file-info{min-width:0;flex:1}.filename{font-weight:750;font-size:15px;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:12px;margin-top:5px}.ready{font-size:10px;letter-spacing:.06em;font-weight:800;color:#6ee7b7;background:#123b35;padding:6px 8px;border-radius:20px}
@@ -390,8 +390,11 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
       </section>
     <?php else: ?>
     <div class="section-head">
-      <h2>AVAILABLE FILES</h2>
-      <div class="count"><a href="stats.php" style="color:#9bc8ff;text-decoration:none;margin-right:10px">ACTIVITY DASHBOARD</a><?= count($files) ?> FILE<?= count($files) === 1 ? '' : 'S' ?> AVAILABLE</div>
+      <h2>AVAILABLE FILES/FOLDERS : <?= count($files) ?></h2>
+      <div class="section-actions">
+        <a class="section-action" href="stats.php">ACTIVITY</a>
+        <a class="section-action" href="?settings=1">SETTINGS</a>
+      </div>
     </div>
     <div class="update-tools">
       <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
