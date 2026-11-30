@@ -330,6 +330,7 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
 :root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#ffffff;--panel2:#f7f9fc;--line:#d8e0eb;--muted:#64748b;--text:#172033;--blue:#2878e8;--blue2:#2563eb;--green:#059669}
 :root[data-theme="light"] body{background:radial-gradient(ellipse at 50% -20%,#dce9fb 0,transparent 52%),var(--bg);color:var(--text)}
 :root[data-theme="light"] .logo,:root[data-theme="light"] .hero-icon{background:#e4efff;color:#2563eb}
+:root[data-theme="light"] .download-hero-icon{background:#2878e8;color:#fff}
 :root[data-theme="light"] .online{color:#047857;background:#d1fae5}
 :root[data-theme="light"] .section-action,:root[data-theme="light"] .view,:root[data-theme="light"] .update-btn{border-color:#cbd5e1;background:#edf3fb;color:#24528b}
 :root[data-theme="light"] .file{background:linear-gradient(145deg,#fff,#f7f9fc);border-color:#d8e0eb;box-shadow:0 8px 25px #1720330d}
@@ -387,7 +388,7 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
 <?php else: ?>
   <main>
     <section class="hero">
-      <div class="hero-icon">⇩</div>
+      <div class="hero-icon download-hero-icon">⇩</div>
       <h1>Your Files. Your Access.</h1>
       <p class="sub">Welcome to your private download area.</p>
       <div class="server">◈ Hosted on bichet.co.za</div>
