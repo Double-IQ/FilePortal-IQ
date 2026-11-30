@@ -427,11 +427,15 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
           <option value="dark">Dark</option>
         </select>
       </section>
+      <section class="password-card">
+        <h2>ACTIVITY DASHBOARD</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Review file views, downloads and download transfer times.</p>
+        <a class="btn view" href="stats.php">OPEN ACTIVITY DASHBOARD</a>
+      </section>
     <?php else: ?>
     <div class="section-head">
       <h2>AVAILABLE FILES/FOLDERS : <?= count($files) ?></h2>
       <div class="section-actions">
-        <a class="section-action" href="stats.php">ACTIVITY</a>
         <a class="section-action" href="?settings=1">SETTINGS</a>
       </div>
     </div>
