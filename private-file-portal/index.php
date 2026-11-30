@@ -322,6 +322,8 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
 .footer{text-align:center;border-top:1px solid var(--line);margin-top:30px;padding:22px 8px 8px;color:var(--muted);font-size:12px}.footer strong{display:block;color:#e8eef7;font-size:14px;letter-spacing:.08em;margin-bottom:4px}.footer small{display:block;color:#71839a;margin-top:12px}
 .auth-card{max-width:430px;margin:54px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 18px 55px #0005}.auth-card h1{text-align:center;font-size:25px}.auth-card .sub{text-align:center;margin:8px 0 22px}.field{display:block;margin:14px 0 6px;font-size:12px;color:#c4d1e1;font-weight:700}.input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #40536b;background:#0e1929;color:white;font:inherit;outline:none}.input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #60a5fa22}.submit{width:100%;border:0;cursor:pointer;margin-top:18px}.error{background:#48232b;color:#fecdd3;border:1px solid #7f3341;border-radius:10px;padding:11px 12px;font-size:13px;margin:14px 0}
 .logout{margin:16px auto 0;display:block;background:transparent;border:0;color:#9aabc1;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}.account-actions{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}.account-actions a{color:#9bc8ff;font-size:12px;text-decoration:underline}.success{background:#123b35;color:#a7f3d0;border:1px solid #236b59;border-radius:10px;padding:11px 12px;font-size:13px;margin:14px 0}.password-card{max-width:430px;margin:24px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.password-card h2{font-size:15px;margin:0 0 10px}
+
+.update-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 16px}.update-btn{border:1px solid #45617f;background:#1b2d43;color:#dbeafe;border-radius:9px;padding:9px 12px;font:inherit;font-size:11px;font-weight:850;letter-spacing:.04em;cursor:pointer}.update-btn:disabled{opacity:.55;cursor:wait}.update-status{color:var(--muted);font-size:12px;line-height:1.5;white-space:pre-wrap}
 @media(min-width:640px){body{padding:34px 24px}.hero{padding-top:50px}.file{padding:18px}.file-list{gap:14px}}
 @media(max-width:380px){.ready{display:none}.file{padding:13px}.actions{gap:7px}.btn{font-size:11px;padding:11px 8px}}
 </style>
@@ -391,6 +393,10 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
       <h2>AVAILABLE FILES</h2>
       <div class="count"><a href="stats.php" style="color:#9bc8ff;text-decoration:none;margin-right:10px">ACTIVITY DASHBOARD</a><?= count($files) ?> FILE<?= count($files) === 1 ? '' : 'S' ?> AVAILABLE</div>
     </div>
+    <div class="update-tools">
+      <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
+      <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
+    </div>
     <section class="file-list">
       <?php if (!$files): ?>
         <div class="empty">No files have been added yet.<br>Upload files into the <strong>files</strong> folder and refresh this page.</div>
@@ -430,5 +436,41 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
   <small>Designed by BTM-SA © <?= date('Y') ?></small>
 </footer>
 </div>
+
+<script>
+(() => {
+  const button = document.getElementById('checkUpdates');
+  const status = document.getElementById('updateStatus');
+  if (!button || !status) return;
+  const csrf = <?= json_encode($_SESSION['csrf'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Checking GitHub for updates…';
+    try {
+      const response = await fetch('update.php?action=check', {credentials:'same-origin', cache:'no-store'});
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || 'Could not check for updates.');
+      if (!result.available) {
+        status.textContent = 'You are up to date (' + result.current + ').';
+        return;
+      }
+      const notes = (result.notes || 'No release notes were provided.').slice(0, 2500);
+      status.textContent = 'Update available: ' + result.latest;
+      if (!window.confirm('FilePortal-IQ ' + result.latest + ' is available.\n\n' + notes + '\n\nInstall this update now?')) return;
+      status.textContent = 'Downloading, verifying and installing update…';
+      const body = new URLSearchParams({action:'install', csrf});
+      const installResponse = await fetch('update.php', {method:'POST', body, credentials:'same-origin', cache:'no-store'});
+      const installed = await installResponse.json();
+      if (!installResponse.ok || !installed.ok) throw new Error(installed.message || 'Update installation failed.');
+      status.textContent = 'Updated successfully to ' + installed.version + '. Reloading…';
+      window.location.reload();
+    } catch (error) {
+      status.textContent = error && error.message ? error.message : 'Update check failed.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
