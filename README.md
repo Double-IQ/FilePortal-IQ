@@ -1,9 +1,18 @@
 # FilePortal-IQ
 
-Private PHP file portal for bichet.co.za.
+Private, password-protected PHP file portal for PHP 8.1+.
 
-The packaged application is provided as [`FilePortal-IQ.zip`](releases/FilePortal-IQ.zip). Extract it and upload the `private-file-portal` folder to PHP-enabled Apache/cPanel hosting.
+## Install
+1. Upload the contents of the `private-file-portal` directory to your PHP-enabled hosting account.
+2. Create a `files` directory beside `index.php` and upload the files you want to share.
+3. Ensure PHP can write to the application directory and to `data`.
+4. Open the portal and create the initial password.
 
-Includes login protection, automatic file listing, view/download tracking, server-side download-duration estimates, an activity dashboard, and password change from inside the authenticated portal. Passwords must be at least 6 characters and include at least one number.
+## Automatic updates
+After each successful push or merge to `main`, GitHub Actions validates PHP syntax. Only after validation succeeds does it package the application and publish a versioned GitHub Release with a SHA-256 checksum.
 
-Extract the ZIP and upload the `private-file-portal` folder to your PHP-enabled Apache/cPanel hosting. See `private-file-portal/README.txt` inside the archive for installation and security notes.
+Sign in and choose **Check for updates**. The updater downloads only official FilePortal-IQ release assets, verifies the checksum and manifest, stages the permitted application files, and creates a rollback copy before installing.
+
+Releases never include or overwrite `files/`, `data/` activity logs, `.portal-auth.php`, or local hosting configuration. PHP cURL and ZIP extensions are required for updates.
+
+Designed by BTM-SA (Border Technology Maintenance).
