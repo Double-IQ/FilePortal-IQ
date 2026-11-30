@@ -354,7 +354,7 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
 <div class="shell">
 <header class="top">
   <div class="brand"><div class="logo">⬡</div><div>PRIVATE FILE PORTAL</div></div>
-  <div class="online">● PRIVATE</div>
+  <div class="online">● ONLINE</div>
 </header>
 
 <?php if (!isAuthenticated()): ?>
