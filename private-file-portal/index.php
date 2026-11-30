@@ -392,7 +392,7 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
       <p class="sub">Welcome to your private download area.</p>
       <div class="server">◈ Hosted on bichet.co.za</div>
     </section>
-    <?php if (isset($_GET['settings'])): ?>
+    <?php if (isset($_GET['password'])): ?>
       <section class="password-card">
         <h2>CHANGE PORTAL PASSWORD</h2>
         <?php if ($error !== ''): ?><div class="error"><?= e($error) ?></div><?php endif; ?>
@@ -407,15 +407,13 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
           <input class="input" id="confirm_new_password" type="password" name="confirm_new_password" minlength="6" maxlength="200" pattern="(?=.*[0-9]).{6,}" title="At least 6 characters and at least one number" autocomplete="new-password" required>
           <button class="btn download submit" type="submit" name="change_password" value="1">UPDATE PASSWORD</button>
         </form>
-        <div class="account-actions"><a href="index.php">Back to files</a></div>
+        <div class="account-actions"><a href="?settings=1">Back to settings</a><a href="index.php">Back to files</a></div>
       </section>
+    <?php elseif (isset($_GET['settings'])): ?>
       <section class="password-card">
-        <h2>PORTAL UPDATES</h2>
-        <p class="sub" style="text-align:left;margin:0 0 14px">Check for the latest FilePortal-IQ release and install updates.</p>
-        <div class="update-tools">
-          <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
-          <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
-        </div>
+        <h2>ACTIVITY DASHBOARD</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Review file views, downloads and download transfer times.</p>
+        <a class="btn view" href="stats.php">OPEN ACTIVITY DASHBOARD</a>
       </section>
       <section class="password-card">
         <h2>APPEARANCE</h2>
@@ -428,9 +426,17 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
         </select>
       </section>
       <section class="password-card">
-        <h2>ACTIVITY DASHBOARD</h2>
-        <p class="sub" style="text-align:left;margin:0 0 14px">Review file views, downloads and download transfer times.</p>
-        <a class="btn view" href="stats.php">OPEN ACTIVITY DASHBOARD</a>
+        <h2>PORTAL UPDATES</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Check for the latest FilePortal-IQ release and install updates.</p>
+        <div class="update-tools">
+          <button class="update-btn" id="checkUpdates" type="button">↻ CHECK FOR UPDATES</button>
+          <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
+        </div>
+      </section>
+      <section class="password-card">
+        <h2>PASSWORD</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Update the password used to access this private portal.</p>
+        <a class="btn view" href="?password=1">CHANGE PASSWORD</a>
       </section>
     <?php else: ?>
     <div class="section-head">
