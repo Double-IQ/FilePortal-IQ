@@ -326,6 +326,27 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
 .update-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 16px}.update-btn{border:1px solid #45617f;background:#1b2d43;color:#dbeafe;border-radius:9px;padding:9px 12px;font:inherit;font-size:11px;font-weight:850;letter-spacing:.04em;cursor:pointer}.update-btn:disabled{opacity:.55;cursor:wait}.update-status{color:var(--muted);font-size:12px;line-height:1.5;white-space:pre-wrap}
 @media(min-width:640px){body{padding:34px 24px}.hero{padding-top:50px}.file{padding:18px}.file-list{gap:14px}}
 @media(max-width:380px){.ready{display:none}.file{padding:13px}.actions{gap:7px}.btn{font-size:11px;padding:11px 8px}}
+
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#ffffff;--panel2:#f7f9fc;--line:#d8e0eb;--muted:#64748b;--text:#172033;--blue:#2878e8;--blue2:#2563eb;--green:#059669}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 50% -20%,#dce9fb 0,transparent 52%),var(--bg);color:var(--text)}
+:root[data-theme="light"] .logo,:root[data-theme="light"] .hero-icon{background:#e4efff;color:#2563eb}
+:root[data-theme="light"] .online{color:#047857;background:#d1fae5}
+:root[data-theme="light"] .section-action,:root[data-theme="light"] .view,:root[data-theme="light"] .update-btn{border-color:#cbd5e1;background:#edf3fb;color:#24528b}
+:root[data-theme="light"] .file{background:linear-gradient(145deg,#fff,#f7f9fc);border-color:#d8e0eb;box-shadow:0 8px 25px #1720330d}
+:root[data-theme="light"] .file-icon{background:#e5efff;color:#2457a6}
+:root[data-theme="light"] .ready{color:#047857;background:#d1fae5}
+:root[data-theme="light"] .download{color:#fff;background:var(--blue)}
+:root[data-theme="light"] .empty{border-color:#cbd5e1}
+:root[data-theme="light"] .footer strong{color:#24364f}
+:root[data-theme="light"] .footer small{color:#718096}
+:root[data-theme="light"] .auth-card,:root[data-theme="light"] .password-card{background:#fff;border-color:var(--line);box-shadow:0 12px 35px #17203312}
+:root[data-theme="light"] .field{color:#475569}
+:root[data-theme="light"] .input{background:#fff;color:#172033;border-color:#cbd5e1}
+:root[data-theme="light"] .logout{color:#475569}
+:root[data-theme="light"] .account-actions a,:root[data-theme="light"] .server{color:#2563eb}
+:root[data-theme="light"] .success{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+:root[data-theme="light"] .error{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+
 </style>
 </head>
 <body>
@@ -396,6 +417,16 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
           <span class="update-status" id="updateStatus" role="status" aria-live="polite">Installed version: <?= e(is_file(__DIR__ . '/VERSION') ? trim((string)file_get_contents(__DIR__ . '/VERSION')) : 'Unversioned') ?></span>
         </div>
       </section>
+      <section class="password-card">
+        <h2>APPEARANCE</h2>
+        <p class="sub" style="text-align:left;margin:0 0 14px">Choose how FilePortal-IQ looks on this device.</p>
+        <label class="field" for="themeSelect">THEME</label>
+        <select class="input" id="themeSelect">
+          <option value="system">Follow device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </section>
     <?php else: ?>
     <div class="section-head">
       <h2>AVAILABLE FILES/FOLDERS : <?= count($files) ?></h2>
@@ -442,6 +473,29 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
   <small>Designed by BTM-SA © <?= date('Y') ?></small>
 </footer>
 </div>
+
+<script>
+(() => {
+  const key = 'fileportal-theme';
+  const select = document.getElementById('themeSelect');
+  const saved = localStorage.getItem(key) || 'system';
+  const apply = value => {
+    const mode = value === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : value;
+    document.documentElement.dataset.theme = mode;
+  };
+  apply(saved);
+  if (select) {
+    select.value = saved;
+    select.addEventListener('change', () => {
+      localStorage.setItem(key, select.value);
+      apply(select.value);
+    });
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if ((localStorage.getItem(key) || 'system') === 'system') apply('system');
+  });
+})();
+</script>
 
 <script>
 (() => {
