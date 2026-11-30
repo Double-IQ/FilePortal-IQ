@@ -1,0 +1,62 @@
+name: Validate and publish FilePortal-IQ release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fileportal-release-main
+  cancel-in-progress: false
+
+jobs:
+  validate-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Validate PHP syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          find private-file-portal -maxdepth 1 -type f -name '*.php' -print0 | while IFS= read -r -d '' file; do php -l "$file"; done
+      - name: Package release
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="1.0.$GITHUB_RUN_NUMBER"
+          TAG="v$VERSION"
+          mkdir -p dist
+          printf '%s\n' "$VERSION" > private-file-portal/VERSION
+          cat > private-file-portal/manifest.json <<EOF
+          {
+            "name": "FilePortal-IQ",
+            "version": "$TAG",
+            "commit": "$GITHUB_SHA",
+            "run_id": "$GITHUB_RUN_ID"
+          }
+          EOF
+          (cd private-file-portal && zip -q -9 -r ../dist/FilePortal-IQ.zip index.php stats.php update.php VERSION manifest.json)
+          cd dist
+          sha256sum FilePortal-IQ.zip > SHA256SUMS.txt
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package.outputs.tag }}
+          name: FilePortal-IQ ${{ steps.package.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/FilePortal-IQ.zip
+            dist/SHA256SUMS.txt
