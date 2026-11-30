@@ -15,7 +15,7 @@ function httpGet(string $url,int $max=12000000):string{
  $body=curl_exec($c);$code=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);$effective=(string)curl_getinfo($c,CURLINFO_EFFECTIVE_URL);$err=curl_error($c);curl_close($c);
  if(!is_string($body)||$code<200||$code>=300)throw new RuntimeException('GitHub request failed ('.$code.'). '.$err);
  if(strlen($body)>$max)throw new RuntimeException('Update download exceeded the permitted size.');
- if(!str_starts_with($effective,'https://api.github.com/')&&!str_starts_with($effective,RELEASE_PREFIX))throw new RuntimeException('Unexpected download destination.');
+ if(!in_array((string)parse_url($effective, PHP_URL_HOST), ['api.github.com','github.com','release-assets.githubusercontent.com'], true) || parse_url($effective, PHP_URL_SCHEME) !== 'https')throw new RuntimeException('Unexpected download destination.');
  return $body;
 }
 function releaseInfo():array{
