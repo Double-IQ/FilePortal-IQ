@@ -465,7 +465,7 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
           </div>
           <div class="actions">
             <?php if ($file['viewable']): ?>
-              <a class="btn view" target="_blank" rel="noopener" href="?action=view&amp;file=<?= rawurlencode($file['name']) ?>">◎ VIEW</a>
+              <a class="btn view" target="_blank" rel="noopener" data-view-size="<?= (int)$file['bytes'] ?>" data-download-url="?action=download&amp;file=<?= rawurlencode($file['name']) ?>" href="?action=view&amp;file=<?= rawurlencode($file['name']) ?>">◎ VIEW</a>
             <?php else: ?>
               <span class="btn view" style="opacity:.5;cursor:not-allowed" title="Preview is not supported for this file type">◎ VIEW N/A</span>
             <?php endif; ?>
@@ -544,6 +544,20 @@ h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px;letter-spacing:-.04em}.sub{col
     } finally {
       button.disabled = false;
     }
+  });
+})();
+</script>
+<script>
+(() => {
+  const viewLimit = 20 * 1024 * 1024;
+  document.querySelectorAll('a[data-view-size]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (Number(link.dataset.viewSize) <= viewLimit) return;
+      event.preventDefault();
+      if (window.confirm('This file is too large to view - please download it instead.\n\nWould you like to download it now?')) {
+        window.location.href = link.dataset.downloadUrl;
+      }
+    });
   });
 })();
 </script>
